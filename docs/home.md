@@ -7,10 +7,10 @@ Ejercicios Prácticos de **Comunicaciones de Datos**, de la UTN - Facultad Regio
 | 2. [Atenuación](heuristica-2/2-1)                |
 | 3. [Análisis de Señales](heuristica-3/3-1)       |
 | 4. [Teoría de la Información ](heuristica-4/4-1) |
-| 5. ⚠️ [Capacidad del Canal ](heuristica-5/5-1)   |
-| 6. ⚠️ [Códigos de Linea ](aux/support.md)        |
-| 7. ⚠️ [Modulación - PCM - MUX ](aux/support.md)  |
-| 8. ⚠️ [Enlaces inalámbricos ](aux/support.md)    |
+| 5. [Capacidad del canal](heuristica-5/5-1)       |
+| 6. [Códigos de línea](heuristica-6/6-1)          |
+| 7. [Modulación, PCM y MUX](heuristica-7/7-1)     |
+| 8. [Enlaces inalámbricos](heuristica-8/8-1)      |
 
 ### Créditos
 
