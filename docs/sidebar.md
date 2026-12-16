@@ -56,6 +56,8 @@
   - [4.17](heuristica-4/4-17.md)
   - [4.18](heuristica-4/4-18.md)
   - [4.19](heuristica-4/4-19.md)
+  - [4.20](heuristica-4/4-20.md)
+  - [4.21](heuristica-4/4-21.md)
 
 - Heurística 5
 
@@ -80,6 +82,7 @@
   - [5.19](heuristica-5/5-19.md)
   - [5.20](heuristica-5/5-20.md)
   - [5.21](heuristica-5/5-21.md)
+  - [5.22](heuristica-5/5-22.md)
 
 - Heurística 6
 
@@ -94,6 +97,10 @@
   - [6.9](heuristica-6/6-9.md)
   - [6.10](heuristica-6/6-10.md)
   - [6.11](heuristica-6/6-11.md)
+  - [6.12](heuristica-6/6-12.md)
+  - [6.13](heuristica-6/6-13.md)
+  - [6.14](heuristica-6/6-14.md)
+  - [6.15](heuristica-6/6-15.md)
 
 - Heurística 7
 
