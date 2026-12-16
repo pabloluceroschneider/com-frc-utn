@@ -18,5 +18,8 @@
   "bugs": {
     "url": "https://github.com/pabloluceroschneider/com-frc-utn/issues"
   },
-  "homepage": "https://github.com/pabloluceroschneider/com-frc-utn#readme"
+  "homepage": "https://github.com/pabloluceroschneider/com-frc-utn#readme",
+  "devDependencies": {
+    "docsify-cli": "^5.0.0"
+  }
 }
