@@ -18,6 +18,12 @@ Documentation
 
 - [Simbols](https://www.bearnok.com/grva/it/knowledge/software/mathjax)
 
+### Estadísticas de visitas
+
+Las estadísticas se consultan en el [panel de GoatCounter](https://com-frc-utn.goatcounter.com/).
+
+El contador registra la portada y los cambios de ejercicio en GitHub Pages. Ignora el desarrollo local y los saltos entre títulos de una misma página.
+
 #### Comandos para levantar el proyecto
 
 ```bash
