@@ -61,6 +61,28 @@
         },
       };
     </script>
+    <script>
+      const goatCounterCode = 'com-frc-utn';
+      if (goatCounterCode && location.hostname === 'pabloluceroschneider.github.io') {
+        window.goatcounter = { no_onload: true };
+        const tracker = document.createElement('script');
+        tracker.dataset.goatcounter = `https://${goatCounterCode}.goatcounter.com/count`;
+        tracker.src = 'https://gc.zgo.at/count.js';
+        tracker.onload = () => {
+          let previousPath;
+          function countPage() {
+            // Docsify usa ?id= para navegar entre títulos del mismo ejercicio.
+            const path = location.hash.slice(1).split('?')[0] || '/';
+            if (path === previousPath) return;
+            previousPath = path;
+            window.goatcounter.count({ path });
+          }
+          countPage();
+          window.addEventListener('hashchange', countPage);
+        };
+        document.head.appendChild(tracker);
+      }
+    </script>
     <!-- docsify v4 -->
     <script src="//cdn.jsdelivr.net/npm/docsify@4"></script>
 
