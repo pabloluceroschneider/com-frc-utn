@@ -32,14 +32,23 @@ npm run dev
 
 #### Enunciados de las heurísticas
 
-Cada ejercicio empieza con una tabla de una columna. La primera fila contiene la consigna general. Cada inciso y cada figura del enunciado ocupan una fila propia. La resolución empieza después de una línea en blanco. La numeración se mantiene en el índice y en el nombre del archivo.
+Cada ejercicio empieza con `<com-enunciado>`. Dejá una línea en blanco después de la apertura, entre la consigna, los incisos y las figuras, y antes y después del cierre para que Docsify procese el Markdown. La numeración se mantiene en el índice y en el nombre del archivo.
 
-| Una fuente emite símbolos equiprobables. |
-| ---------------------------------------- |
-| a) Calcule la información por símbolo. |
-| b) Determine la tasa de información. |
+```md
+<com-enunciado>
 
-Cuando solo se dispone de la resolución, la primera fila comienza con *Enunciado reconstruido.* Este es el caso de la heurística 8.
+Una fuente emite símbolos equiprobables.
+
+a) Calcule la información por símbolo.
+
+b) Determine la tasa de información.
+
+</com-enunciado>
+
+Acá empieza la resolución.
+```
+
+Cuando solo se dispone de la resolución, usá `<com-enunciado reconstruido>` como en la heurística 8.
 
 #### Correspondencia con las guías de la cátedra
 
