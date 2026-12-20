@@ -1,0 +1,67 @@
+body:has(.landing) :is(.sidebar,.sidebar-toggle,.sidebar-nav,.docsify-pagination-container,.pagination-item,.sidebar-mask) {display:none!important}
+body:has(.landing) .content {left:0; padding:0}
+body .markdown-section:has(.landing) {max-width:none; padding:0}
+.markdown-section:has(.landing) > :not(.landing) {display:none}
+.landing {font:16px/1.5 system-ui,sans-serif; color:#10263b}
+.landing .wrap {width:min(1140px,90%); margin:auto}
+.landing header,.landing .hero {background:#0b2035; color:white}
+.landing header {border-bottom:1px solid #ffffff24}
+.landing header .wrap,.landing strong {display:flex; align-items:center; gap:24px; height:76px}
+.landing header strong {margin-right:auto; color:white; font-size:23px; gap:12px}
+.landing small {font:14px monospace; color:#aec2d3; border-left:1px solid #526478; padding-left:12px}
+.landing button {background:none; color:inherit; border:none; font:600 14px system-ui; cursor:pointer; padding:0}
+.landing svg,.landing h1 span,.landing header button:hover {color:#58e5c4}
+.landing .hero {
+  background-image:linear-gradient(90deg,#0b2035 28%,transparent),linear-gradient(#88ccc811 1px,transparent 1px),linear-gradient(90deg,#88ccc811 1px,transparent 1px),radial-gradient(ellipse at 80% 70%,#124852,transparent 55%);
+  background-size:auto,36px 36px,36px 36px,auto;
+}
+.landing .hero .wrap {display:grid; grid-template-columns:1fr 1fr; gap:5%; align-items:center; padding:70px 0}
+.landing h1 {font-size:min(4.65vw,59px); line-height:1.08; letter-spacing:-.05em; margin:0; color:white}
+.landing .hero p {color:#c3d3e2; font-size:18px; max-width:440px; margin:22px 0 30px}
+.landing .explore {background:#58e5c4; color:#082739; border-radius:8px; padding:16px 21px; font-size:16px}
+.landing .explore:hover {background:#91f5dd}
+com-galeria {position:relative; margin:18px 3% 0; min-width:0}
+com-galeria > div {display:grid; isolation:isolate}
+.landing com-galeria a {
+  grid-area:1/1; display:flex; flex-direction:column; min-width:0;
+  background:white; border-radius:16px; overflow:hidden; box-shadow:0 10px 28px #00142740;
+  text-decoration:none; color:#11334a; font-weight:600;
+}
+com-galeria [data-depth="2"] {transform:translateY(-21px) rotate(4deg); opacity:.65; z-index:-2}
+com-galeria [data-depth="1"] {transform:translateY(-10px) rotate(-3deg); opacity:.9; z-index:-1}
+com-galeria b {padding:20px 22px 6px; font-size:19px}
+com-galeria span {padding:0 22px; color:#415a70; font:400 15px/1.45 system-ui}
+.landing com-galeria img {width:100%; height:clamp(170px,21vw,290px); object-fit:contain; padding:14px; margin:auto}
+.landing com-galeria em {background:#f2f7fa; padding:0 0 0 20px; line-height:64px; color:#007667; font-style:normal; border-top:1px solid #dae5eb}
+com-galeria a:hover em {text-decoration:underline}
+.landing com-galeria button {position:absolute; bottom:14px; right:16px; height:36px; width:36px; border:1px solid #c9d8e1; border-radius:50%; color:#12344b; font-size:20px; background:white}
+.landing com-galeria button:first-of-type {right:60px}
+.landing com-galeria button:hover,.home-temas a:hover {background:#e2fcf5}
+.landing #temas {padding:44px 0}
+.landing h2 {margin:0 0 24px; letter-spacing:-.035em; font-size:32px; color:inherit}
+.home-temas {display:grid; grid-template-columns:1fr 1fr; gap:14px}
+.landing .home-temas a {display:flex; align-items:center; gap:18px; padding:22px; border:1px solid #dce5eb; border-radius:10px; text-decoration:none; color:inherit; font-weight:600}
+.home-temas span {color:#007667; font:14px monospace; white-space:nowrap}
+.home-temas a:after {content:'→'; margin-left:auto; color:#007667; font-size:20px}
+.landing footer {margin-top:50px; border-top:1px solid #dae5eb; padding-top:32px}
+.landing footer a {color:#007667}
+@media(max-width:850px) {
+  .landing .hero .wrap,.home-temas {grid-template-columns:1fr; gap:16px}
+  .landing .hero .wrap {padding:40px 0; gap:36px; max-width:560px}
+  .landing h1 {font-size:min(10.3vw,56px)}
+  .landing header button:first-of-type {display:none}
+  .landing header .wrap {gap:6px}
+  .landing .home-temas a {padding:14px; gap:10px}
+  .landing com-galeria span {font-size:14px; padding:0 18px}
+  .landing com-galeria img {height:clamp(160px,52vw,280px)}
+}
+com-galeria a[inert] > * {visibility:hidden}
+.landing .hero {overflow:clip}
+com-galeria > div {touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none}
+@media (prefers-reduced-motion:no-preference) {
+  com-galeria a[data-depth="0"] {animation:promote-card .32s ease-out}
+  @keyframes promote-card {
+    from {transform:translateY(-10px) rotate(-3deg)}
+    to {transform:none}
+  }
+}
