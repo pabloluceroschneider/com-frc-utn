@@ -41,7 +41,7 @@ com-galeria a:hover em {text-decoration:underline}
 .landing com-galeria button:hover,.home-temas a:hover {background:#e2fcf5}
 .landing #temas {padding:44px 0}
 .landing h2 {margin:0 0 24px; letter-spacing:-.035em; font-size:32px; color:inherit}
-.home-temas {display:grid; grid-template-columns:1fr 1fr; gap:14px}
+.home-temas {display:grid; grid-template-columns:1fr; gap:14px}
 .landing .home-temas a {display:flex; align-items:center; gap:18px; padding:22px; border:1px solid #dce5eb; border-radius:10px; text-decoration:none; color:inherit; font-weight:600}
 .home-temas span {color:#007667; font:14px monospace; white-space:nowrap}
 .home-temas a:after {content:'→'; margin-left:auto; color:#007667; font-size:20px}
@@ -66,4 +66,15 @@ com-galeria > div {touch-action:pan-y pinch-zoom; user-select:none; -webkit-user
     from {transform:translateY(-10px) rotate(-3deg)}
     to {transform:none}
   }
+}
+@media (max-width: 540px) {
+  .landing .home-temas a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px 12px;
+    padding: 16px;
+    line-height: 1.35;
+  }
+  .home-temas span {font-size: 13px}
+  .home-temas a::after {grid-column: 2; grid-row: 1 / 3}
 }
