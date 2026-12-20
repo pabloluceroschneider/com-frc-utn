@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="772" height="190" viewBox="0 0 772 190" font-family="Times New Roman, serif" font-size="25" fill="#111">
+  <title>Fuente de 0,5 W con una atenuación de 8 dB</title>
+  <rect width="772" height="190" fill="white"/>
+  <g fill="none" stroke="#333" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="97" cy="83" rx="58" ry="26"/>
+    <path d="M58 83 C58 72 97 72 97 83 S136 94 136 83"/>
+    <path d="M155 83 H326 L338 93 361 73 373 83 H626"/>
+  </g>
+  <text x="79" y="153"><tspan font-weight="bold" font-style="italic">P</tspan> = 0,5 W</text>
+  <text x="329" y="63"><tspan font-weight="bold" font-style="italic">L</tspan> = 8 dB</text>
+  <text x="564" y="66"><tspan font-weight="bold" font-style="italic">P</tspan><tspan dy="6" font-size="17">2</tspan><tspan dy="-6"> = dBm?</tspan></text>
+</svg>

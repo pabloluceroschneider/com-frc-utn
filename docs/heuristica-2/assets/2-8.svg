@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="692" height="190" viewBox="0 0 692 190" font-family="Times New Roman, serif" font-size="24" fill="#111">
+  <title>Fuente de 300 mW conectada a 2 Km de cable con atenuación de 22 dB/Km</title>
+  <rect width="692" height="190" fill="white"/>
+  <path d="M108 32 H310 M438 32 H580" stroke="#222" stroke-width="1.8"/>
+  <path d="M107 32 117 27V37Z M581 32 571 27V37Z"/>
+  <text x="373" y="40" text-anchor="middle">2 Km</text>
+  <g fill="none" stroke="#333" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="104" cy="108" rx="58" ry="22"/>
+    <path d="M65 108 C65 98 104 98 104 108 S143 118 143 108"/>
+    <path d="M162 108 H334 L346 117 370 99 382 108 H636"/>
+  </g>
+  <text x="85" y="168"><tspan font-weight="bold" font-style="italic">P</tspan> = 300 mW</text>
+  <text x="337" y="90"><tspan font-weight="bold" font-style="italic">L</tspan> = ?</text>
+  <text x="294" y="149">At = 22 dB/Km</text>
+  <text x="575" y="93"><tspan font-weight="bold" font-style="italic">P</tspan><tspan dy="6" font-size="16">2</tspan><tspan dy="-6"> = w?</tspan></text>
+</svg>
