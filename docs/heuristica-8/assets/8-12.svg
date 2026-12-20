@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 542" font-family="system-ui,sans-serif" font-size="21" fill="#15334c">
+  <title>Altura máxima del camión en el centro del enlace de 700 m</title>
+  <desc>A 350 metros de cada antena, los 7 metros se reparten entre 4,19 metros de altura del camión y 2,81 metros de despeje.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto-start-reverse"><path fill="#15334c" d="M0 0 6 3 0 6Z"/></marker>
+    <g id="tower" stroke="#15334c" stroke-width="4" fill="none">
+      <path d="M-14 430 0 185 14 430 M-10 375 12 410 M10 375 -12 410 M-6 320 9 362 M6 320 -9 362"/>
+      <circle cy="185" r="6" fill="#15334c"/>
+      <path d="M-12 173Q-22 185 -12 197 M12 173Q22 185 12 197"/>
+    </g>
+  </defs>
+  <rect width="900" height="542" fill="white"/>
+  <!-- Escala vertical: 35 px/m. Radio máximo de la zona: 4,68 m. -->
+  <ellipse cx="450" cy="185" rx="350" ry="163.8" fill="#f3f6fa" stroke="#657b95" stroke-width="2.5" stroke-dasharray="9 6"/>
+  <ellipse cx="450" cy="185" rx="350" ry="98.35" fill="#d4f5ee" stroke="#087e74" stroke-width="3"/>
+  <path d="M100 185H800" stroke="#15334c" stroke-width="2"/>
+  <g text-anchor="middle" font-weight="600">
+    <text x="450" y="65" fill="#526980">Primera zona de Fresnel · F₁ = 4,68 m</text>
+    <text x="450" y="124" fill="#07695f">Zona libre requerida · 60 % de F₁</text>
+    <text x="450" y="173">Línea de vista</text>
+  </g>
+  <path d="M30 430H870" stroke="#708396" stroke-width="3"/>
+  <use href="#tower" x="100"/><use href="#tower" x="800"/>
+  <!-- El punto más alto del techo coincide con el centro del enlace. -->
+  <g stroke="#18384e" stroke-width="3" stroke-linejoin="round">
+    <path d="M373 402V290Q450 279.7 527 290V402Z" fill="#f9bd61"/>
+    <path d="M530 402V324H576L602 367V402Z" fill="#208b87"/>
+    <path d="M542 337H569L585 365H542Z" fill="#fff"/>
+    <path d="M366 402H608" stroke-width="8"/>
+    <circle cx="405" cy="410" r="18.5"/><circle cx="567" cy="410" r="18.5"/>
+    <circle cx="405" cy="410" r="9" fill="#fff"/><circle cx="567" cy="410" r="9" fill="#fff"/>
+  </g>
+  <path d="M43 185H100 M335 283.35H450 M450 430V480" stroke="#526980" stroke-dasharray="5 4" stroke-width="2"/>
+  <g stroke="#15334c" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)">
+    <path d="M47 188V427"/><path d="M340 287V427"/><path d="M450 188V280"/>
+    <path d="M100 468H447"/><path d="M453 468H800"/>
+  </g>
+  <g font-weight="650">
+    <text x="55" y="315">7 m</text>
+    <text x="325" y="365" text-anchor="end">4,19 m máx.</text>
+    <text x="465" y="230" fill="#07695f">2,81 m</text>
+    <text x="465" y="254" font-size="18" fill="#07695f">de despeje</text>
+    <text x="450" y="355" text-anchor="middle">Camión</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="275" y="458">350 m</text><text x="625" y="458">350 m</text>
+    <text x="450" y="518" font-size="18" fill="#526980">Alturas a escala · Distancias horizontales comprimidas</text>
+  </g>
+</svg>
