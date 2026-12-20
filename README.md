@@ -24,6 +24,14 @@ Las estadísticas se consultan en el [panel de GoatCounter](https://com-frc-utn.
 
 El contador registra la portada y los cambios de ejercicio en GitHub Pages. Ignora el desarrollo local y los saltos entre títulos de una misma página.
 
+### Likes y dislikes por ejercicio
+
+El plugin `feedbackEjercicio` agrega la pregunta «¿Te sirvió?» al final de cada ejercicio con ruta `heuristica-N/N-M`. No hace falta modificar los Markdown.
+
+En GitHub Pages se registran eventos como `feedback/heuristica-2/2-1/like` y `feedback/heuristica-2/2-1/dislike`. Los totales públicos pueden demorar en actualizarse. Cada botón muestra su total a partir del primer voto. Cada navegador recuerda la elección por ejercicio en `localStorage`.
+
+En desarrollo los votos son simulados. Después de votar, usá «Reiniciar» para volver a probar ese ejercicio.
+
 #### Comandos para levantar el proyecto
 
 ```bash

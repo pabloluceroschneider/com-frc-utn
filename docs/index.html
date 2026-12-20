@@ -34,6 +34,7 @@
     <meta property="og:image:type" content="image/png" />
     <script src="explicacion.js"></script>
     <script src="enunciado.js" defer></script>
+    <script src="feedback.js"></script>
     <link rel="stylesheet" href="home.css" />
     <script src="home.js" defer></script>
     <style>
@@ -116,7 +117,7 @@
         name: 'Heurísticas COM, UTN-FRC',
         logo: 'logo.png',
         homepage: 'home.md',
-        plugins: [ayudaEjercicio],
+        plugins: [ayudaEjercicio, feedbackEjercicio],
         loadSidebar: 'sidebar.md',
         loadNavbar: false,
         autoHeader: true,
@@ -140,7 +141,8 @@
     </script>
     <script>
       const goatCounterCode = 'com-frc-utn';
-      if (goatCounterCode && location.hostname === 'pabloluceroschneider.github.io') {
+      const usarGoatCounter = Boolean(goatCounterCode) && location.hostname === 'pabloluceroschneider.github.io';
+      if (usarGoatCounter) {
         window.goatcounter = { no_onload: true };
         const tracker = document.createElement('script');
         tracker.dataset.goatcounter = `https://${goatCounterCode}.goatcounter.com/count`;
