@@ -1,28 +1,40 @@
 const ejemplos = [
+  ['2-10', 'Potencia en cascada',
+    'Calculá la potencia en watts y en dBm en cada unión del sistema de dos amplificadores y un atenuador.',
+    'Fuente de 0,1 mW, amplificador de 37 dB, atenuación de 33 dB y amplificador de 26 dB.', '2-10.svg'],
+  ['2-19', 'Potencia en mW y dBm',
+    '¿Por qué 1 mW equivale a 0 dBm? ¿Qué significa que la potencia recibida se exprese con un valor negativo en dBm?',
+    'Curva logarítmica de potencia. A 0,1 mW le corresponden −10 dBm, a 1 mW, 0 dBm y a 2 mW, unos 3 dBm.', '2-19.svg'],
+  ['3-7', 'Serie de Fourier',
+    'Aproximá una onda cuadrada de 50 Hz con sus tres primeras armónicas no nulas y graficá la señal resultante.',
+    'Armónicas de 50, 150 y 250 Hz de una onda cuadrada.', '3-7-grafico-de-armonicas.png'],
+  ['4-14', 'Información de una baraja',
+    '¿Cuántos bits de información obtenés al sacar una carta de un mazo de 52? ¿Y al hacer dos extracciones independientes?',
+    'Una baraja de 52 naipes junto a un as de corazones y un dos de picas.', '4-14.svg'],
+  ['6-2', 'Espectro de frecuencia',
+    'Usá la transformada de Fourier para graficar el espectro de un pulso rectangular de amplitud A y duración T.',
+    'Espectro normalizado con un máximo en cero y los primeros ceros en −1/T y 1/T.', '6-2-frecuencia.svg'],
   ['7-1', 'Modulación digital',
     'Graficá la secuencia 01110010 en el tiempo con OOK, ASK, BPSK, QPSK y FSK.',
     'Comparación de OOK, ASK, BPSK, QPSK y FSK'],
-  ['6-1', 'Códigos de línea',
-    'Graficá ocho bits alternados en NRZ unipolar con niveles de 0 y 5 V y una duración de 0,1 ms por bit.',
-    'Señal rectangular entre 0 y 5 V'],
+  ['7-3', 'Diagramas de constelación',
+    'Graficá las constelaciones de OOK, QPSK, 8QAM, 16PSK y 16QAM en los ejes de fase y cuadratura.',
+    'Distribución de los símbolos de cinco modulaciones en el plano I-Q.'],
   ['8-12', 'Zona de Fresnel',
     '¿Qué altura máxima puede tener el camión a mitad del enlace para dejar libre el 60 % del radio de la primera zona de Fresnel?',
-    'Camión entre dos antenas de 7 m separadas 700 m, con un despeje de 2,81 m', 'svg'],
-  ['2-19', 'Potencia en mW y dBm',
-    '¿Por qué 1 mW equivale a 0 dBm? ¿Qué significa que la potencia recibida se exprese con un valor negativo en dBm?',
-    'Curva logarítmica de potencia. A 0,1 mW le corresponden −10 dBm, a 1 mW, 0 dBm y a 2 mW, unos 3 dBm.', 'svg'],
+    'Camión entre dos antenas de 7 m separadas 700 m, con un despeje de 2,81 m', '8-12.svg'],
 ];
 
 customElements.define('com-galeria', class extends HTMLElement {
   connectedCallback() {
-    const cards = ejemplos.map(([id, title, prompt, alt, extension = 'png']) => {
+    const cards = ejemplos.map(([id, title, prompt, alt, image = `${id}.png`]) => {
       const folder = 'heuristica-' + id.split('-')[0];
       const card = document.createElement('a');
       card.href = '#/' + folder + '/' + id;
       card.innerHTML = `
         <b>${id.replace('-', '.')} · ${title}</b>
         <span>${prompt}</span>
-        <img src="${folder}/assets/${id}.${extension}" alt="${alt}">
+        <img src="${folder}/assets/${image}" alt="${alt}">
         <em>Ver resolución ↗</em>`;
       return card;
     });
@@ -52,7 +64,7 @@ customElements.define('com-galeria', class extends HTMLElement {
       const active = !reducedMotion.matches && !hovered && !drag && !document.hidden &&
         !this.querySelector(':focus-visible') && this.isConnected;
       stack.setAttribute('aria-live', active ? 'off' : 'polite');
-      if (active) this.timer = setTimeout(() => change(1), 8000);
+      if (active) this.timer = setTimeout(() => change(1), 6000);
     };
     const change = async (step) => {
       if (moving || drag) return;
