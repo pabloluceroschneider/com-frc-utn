@@ -1,0 +1,117 @@
+const ejemplos = [
+  ['7-1', 'Modulación digital',
+    'Graficá la secuencia 01110010 en el tiempo con OOK, ASK, BPSK, QPSK y FSK.',
+    'Comparación de OOK, ASK, BPSK, QPSK y FSK'],
+  ['6-1', 'Códigos de línea',
+    'Graficá ocho bits alternados en NRZ unipolar con niveles de 0 y 5 V y una duración de 0,1 ms por bit.',
+    'Señal rectangular entre 0 y 5 V'],
+  ['7-2', 'Espectro de BPSK',
+    'Esquematizá la densidad espectral de potencia de una señal BPSK con portadora de 25 kHz y bits de 1 ms.',
+    'Densidad espectral de potencia de la señal modulada'],
+];
+
+customElements.define('com-galeria', class extends HTMLElement {
+  connectedCallback() {
+    const cards = ejemplos.map(([id, title, prompt, alt]) => {
+      const folder = 'heuristica-' + id.split('-')[0];
+      const card = document.createElement('a');
+      card.href = '#/' + folder + '/' + id;
+      card.innerHTML = `
+        <b>${id.replace('-', '.')} · ${title}</b>
+        <span>${prompt}</span>
+        <img src="${folder}/assets/${id}.png" alt="${alt}">
+        <em>Ver resolución ↗</em>`;
+      return card;
+    });
+    this.innerHTML = `
+      <div aria-live="polite"></div>
+      <button aria-label="Ejercicio anterior">←</button>
+      <button aria-label="Ejercicio siguiente">→</button>`;
+    const stack = this.firstElementChild;
+    stack.append(...cards);
+    let index = 0;
+    const show = (step) => {
+      index = (index + step + cards.length) % cards.length;
+      cards.forEach((card, i) => {
+        const depth = (i - index + cards.length) % cards.length;
+        card.dataset.depth = depth;
+        card.inert = depth !== 0;
+      });
+    };
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let moving = false;
+    let drag;
+    let suppressClick = false;
+
+    const change = async (step) => {
+      if (moving || drag) return;
+      const front = cards[index];
+      if (reducedMotion.matches) {
+        front.style.transform = '';
+        show(step);
+        return;
+      }
+
+      moving = true;
+      const aside = `translateX(${-step * 65}%) translateY(-6%) rotate(${-step * 12}deg) scale(.93)`;
+      // Cambiar el orden en el extremo del recorrido, antes de volver a la pila.
+      await front.animate([
+        { transform: front.style.transform || 'none' },
+        { transform: aside },
+      ], { duration: 230, easing: 'ease-out' }).finished;
+      front.style.transform = '';
+      show(step);
+      await front.animate([
+        { transform: aside },
+        { transform: getComputedStyle(front).transform },
+      ], { duration: 310, easing: 'cubic-bezier(.2,.8,.25,1)' }).finished;
+      moving = false;
+    };
+
+    stack.ondragstart = event => event.preventDefault();
+    stack.onpointerdown = event => {
+      if (!event.isPrimary || event.button !== 0 || moving) return;
+      suppressClick = false;
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      cards[index].setPointerCapture(event.pointerId);
+    };
+    stack.onpointermove = event => {
+      if (drag?.id !== event.pointerId) return;
+      const dx = event.clientX - drag.x;
+      if (!suppressClick && Math.abs(dx) <= Math.max(8, Math.abs(event.clientY - drag.y))) return;
+      suppressClick = true;
+      if (!reducedMotion.matches) {
+        const offset = Math.max(-.6, Math.min(.6, dx / stack.clientWidth));
+        cards[index].style.transform = `translateX(${offset * 100}%) rotate(${offset * 16}deg)`;
+      }
+    };
+    const release = event => {
+      if (drag?.id !== event.pointerId) return;
+      const dx = event.clientX - drag.x;
+      drag = null;
+      if (event.type === 'pointerup' && suppressClick && Math.abs(dx) >= Math.min(60, stack.clientWidth * .16)) {
+        change(dx < 0 ? 1 : -1);
+      } else {
+        const front = cards[index];
+        const transform = front.style.transform;
+        front.style.transform = '';
+        if (transform && !reducedMotion.matches) {
+          front.animate([{ transform }, { transform: 'none' }], { duration: 160, easing: 'ease-out' });
+        }
+      }
+    };
+    stack.onpointerup = stack.onpointercancel = stack.onlostpointercapture = release;
+    stack.onclick = event => {
+      if (moving || (suppressClick && event.detail)) event.preventDefault();
+    };
+    this.querySelectorAll('button').forEach((button, i) => {
+      button.onclick = () => change(i ? 1 : -1);
+    });
+    show(0);
+  }
+});
+
+document.addEventListener('click', event => {
+  const button = event.target.closest('.landing [data-scroll]');
+  if (button) document.getElementById(button.dataset.scroll).scrollIntoView();
+});
