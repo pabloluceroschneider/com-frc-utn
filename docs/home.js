@@ -8,18 +8,24 @@ const ejemplos = [
   ['7-2', 'Espectro de BPSK',
     'Esquematizá la densidad espectral de potencia de una señal BPSK con portadora de 25 kHz y bits de 1 ms.',
     'Densidad espectral de potencia de la señal modulada'],
+  ['8-12', 'Zona de Fresnel',
+    '¿Qué altura máxima puede tener el camión a mitad del enlace para dejar libre el 60 % del radio de la primera zona de Fresnel?',
+    'Camión entre dos antenas de 7 m separadas 700 m, con un despeje de 2,81 m', 'svg'],
+  ['2-19', 'Potencia en mW y dBm',
+    '¿Por qué 1 mW equivale a 0 dBm? ¿Qué significa que la potencia recibida se exprese con un valor negativo en dBm?',
+    'Curva logarítmica de potencia. A 0,1 mW le corresponden −10 dBm, a 1 mW, 0 dBm y a 2 mW, unos 3 dBm.', 'svg'],
 ];
 
 customElements.define('com-galeria', class extends HTMLElement {
   connectedCallback() {
-    const cards = ejemplos.map(([id, title, prompt, alt]) => {
+    const cards = ejemplos.map(([id, title, prompt, alt, extension = 'png']) => {
       const folder = 'heuristica-' + id.split('-')[0];
       const card = document.createElement('a');
       card.href = '#/' + folder + '/' + id;
       card.innerHTML = `
         <b>${id.replace('-', '.')} · ${title}</b>
         <span>${prompt}</span>
-        <img src="${folder}/assets/${id}.png" alt="${alt}">
+        <img src="${folder}/assets/${id}.${extension}" alt="${alt}">
         <em>Ver resolución ↗</em>`;
       return card;
     });
