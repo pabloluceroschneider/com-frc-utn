@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 542" font-family="system-ui,sans-serif" font-size="21" fill="#15334c">
+  <title>Despeje insuficiente sobre el edificio</title>
+  <desc>El edificio deja 3 m libres. Ambas antenas deben subir 0,97 m para alcanzar 10,97 m.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto-start-reverse"><path fill="#15334c" d="M0 0 6 3 0 6Z"/></marker>
+    <g id="tower" stroke="#15334c" stroke-width="4" fill="none">
+      <path d="M-14 430 0 185 14 430 M-10 375 12 410 M10 375 -12 410 M-6 320 9 362 M6 320 -9 362"/>
+      <circle cy="185" r="6" fill="#15334c"/>
+      <path d="M-12 173Q-22 185 -12 197 M12 173Q22 185 12 197"/>
+    </g>
+  </defs>
+  <rect width="900" height="542" fill="white"/>
+  <ellipse cx="450" cy="185" rx="350" ry="162.05" fill="#f3f6fa" stroke="#657b95" stroke-width="2.5" stroke-dasharray="9 6"/>
+  <ellipse cx="450" cy="185" rx="350" ry="97.23" fill="#d4f5ee" stroke="#087e74" stroke-width="3"/>
+  <path d="M100 185H800" stroke="#15334c" stroke-width="2"/>
+  <g text-anchor="middle" font-weight="600">
+    <text x="450" y="67" fill="#526980">Primera zona de Fresnel · F₁ = 6,61 m</text>
+    <text x="450" y="124" fill="#07695f">Zona libre requerida · 60 % de F₁</text>
+    <text x="450" y="173">Línea de vista</text>
+  </g>
+  <use href="#tower" x="100"/><use href="#tower" x="800"/>
+  <g stroke="#15334c" stroke-width="3">
+    <rect x="370" y="258.5" width="160" height="171.5" fill="#f9bd61"/>
+    <path d="M431 430V383H469V430" fill="#208b87"/>
+    <path d="M370 258.5H530V279.6Q450 284.8 370 279.6Z" fill="#ed936b" stroke="#b54825"/>
+  </g>
+  <path d="M390 310H415 M438 310H463 M486 310H511 M390 350H415 M438 350H463 M486 350H511" stroke="#15334c" stroke-width="20"/>
+  <text x="450" y="230" text-anchor="middle" font-weight="650">3 m disponibles</text>
+  <path d="M530 270H548L581 294" stroke="#a83c1e" stroke-width="2" fill="none"/>
+  <text x="618" y="309" stroke="white" stroke-width="6" paint-order="stroke" text-anchor="middle" fill="#a83c1e" font-weight="650">Faltan 0,97 m</text>
+  <text x="558" y="369" fill="#07695f">3,97 m requeridos</text>
+  <text x="315" y="366" text-anchor="end" font-weight="650">7 m</text>
+  <path d="M30 430H870" stroke="#708396" stroke-width="3"/>
+  <text x="40" y="316" font-size="18" font-weight="650">10 m</text>
+  <path d="M450 451V490 M30 185H100 M330 258.5H370" stroke="#526980" stroke-dasharray="5 4" stroke-width="2"/>
+  <g stroke="#15334c" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)">
+    <path d="M100 481H447"/>
+    <path d="M453 481H800"/>
+    <path d="M35 188V427"/>
+    <path d="M335 188V255"/>
+    <path d="M335 262V427"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="275.0" y="471">700 m</text><text x="625.0" y="471">700 m</text>
+    <text x="450" y="523" font-size="18" fill="#526980">Altura mínima de ambas antenas · 10,97 m</text>
+  </g>
+</svg>
