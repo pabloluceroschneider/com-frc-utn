@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1808" height="358" viewBox="0 0 1808 358" font-family="Times New Roman, serif" font-size="38" font-weight="bold" fill="#151515">
+  <title>Fuente sinusoidal, dos amplificadores en cascada, atenuación y carga a tierra</title>
+  <rect width="1808" height="358" fill="white"/>
+  <g fill="none" stroke="#333" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="159" cy="153" rx="81" ry="36"/>
+    <path d="M104 153 C104 137 159 137 159 153 S214 169 214 153 M240 153H345"/>
+    <path d="M345 103 V203 L577 153Z M577 153 H926 L943 167 975 139 991 153 H1338"/>
+    <path d="M1338 103 V203 L1569 153Z M1569 153 H1702 V199 L1734 205 1669 216 1734 228 1669 240 1734 251 1669 263 1702 269 V323"/>
+    <path d="M1669 323H1734 M1679 329H1724 M1690 335H1713"/>
+  </g>
+  <g fill="none" stroke-width="8" stroke="#ffbb86">
+    <rect x="43" y="75" width="235" height="144" rx="23" stroke="#ffff49"/>
+    <ellipse cx="612" cy="146" rx="64" ry="53"/>
+    <ellipse cx="1280" cy="153" rx="64" ry="53"/>
+    <ellipse cx="1633" cy="148" rx="64" ry="53"/>
+  </g>
+  <g font-style="italic" text-anchor="middle">
+    <text x="422" y="163">G<tspan dy="9" font-size="25">1</tspan></text>
+    <text x="609" y="137">P<tspan dy="9" font-size="25">1</tspan></text>
+    <text x="948" y="124">L</text>
+    <text x="1280" y="137">P<tspan dy="9" font-size="25">2</tspan></text>
+    <text x="1412" y="163">G<tspan dy="9" font-size="25">2</tspan></text>
+    <text x="1630" y="137">P<tspan dy="9" font-size="25">o</tspan></text>
+  </g>
+  <text x="32" y="47"><tspan font-style="italic">P<tspan dy="9" font-size="25">s</tspan></tspan><tspan dy="-9"> = 0.1 mW</tspan></text>
+  <text x="325" y="268"><tspan font-style="italic">G</tspan><tspan dy="9" font-size="25">1</tspan><tspan dy="-9"> = 5000</tspan></text>
+  <text x="325" y="316"><tspan font-style="italic">G</tspan><tspan dy="9" font-size="25">1dB</tspan><tspan dy="-9"> = 37 dB</tspan></text>
+  <text x="825" y="268"><tspan font-style="italic">L</tspan> = 2000</text>
+  <text x="825" y="316"><tspan font-style="italic">L</tspan><tspan dy="9" font-size="25">dB</tspan><tspan dy="-9"> = 33 dB</tspan></text>
+  <text x="1238" y="268"><tspan font-style="italic">G</tspan><tspan dy="9" font-size="25">2</tspan><tspan dy="-9"> = 400</tspan></text>
+  <text x="1238" y="316"><tspan font-style="italic">G</tspan><tspan dy="9" font-size="25">2dB</tspan><tspan dy="-9"> = 26 dB</tspan></text>
+</svg>
