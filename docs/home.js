@@ -5,9 +5,6 @@ const ejemplos = [
   ['6-1', 'Códigos de línea',
     'Graficá ocho bits alternados en NRZ unipolar con niveles de 0 y 5 V y una duración de 0,1 ms por bit.',
     'Señal rectangular entre 0 y 5 V'],
-  ['7-2', 'Espectro de BPSK',
-    'Esquematizá la densidad espectral de potencia de una señal BPSK con portadora de 25 kHz y bits de 1 ms.',
-    'Densidad espectral de potencia de la señal modulada'],
   ['8-12', 'Zona de Fresnel',
     '¿Qué altura máxima puede tener el camión a mitad del enlace para dejar libre el 60 % del radio de la primera zona de Fresnel?',
     'Camión entre dos antenas de 7 m separadas 700 m, con un despeje de 2,81 m', 'svg'],
@@ -49,8 +46,17 @@ customElements.define('com-galeria', class extends HTMLElement {
     let drag;
     let suppressClick = false;
 
+    let hovered = false;
+    const schedule = () => {
+      clearTimeout(this.timer);
+      const active = !reducedMotion.matches && !hovered && !drag && !document.hidden &&
+        !this.querySelector(':focus-visible') && this.isConnected;
+      stack.setAttribute('aria-live', active ? 'off' : 'polite');
+      if (active) this.timer = setTimeout(() => change(1), 8000);
+    };
     const change = async (step) => {
       if (moving || drag) return;
+      schedule();
       const front = cards[index];
       if (reducedMotion.matches) {
         front.style.transform = '';
@@ -79,6 +85,7 @@ customElements.define('com-galeria', class extends HTMLElement {
       if (!event.isPrimary || event.button !== 0 || moving) return;
       suppressClick = false;
       drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      schedule();
       cards[index].setPointerCapture(event.pointerId);
     };
     stack.onpointermove = event => {
@@ -95,6 +102,7 @@ customElements.define('com-galeria', class extends HTMLElement {
       if (drag?.id !== event.pointerId) return;
       const dx = event.clientX - drag.x;
       drag = null;
+      schedule();
       if (event.type === 'pointerup' && suppressClick && Math.abs(dx) >= Math.min(60, stack.clientWidth * .16)) {
         change(dx < 0 ? 1 : -1);
       } else {
@@ -113,7 +121,27 @@ customElements.define('com-galeria', class extends HTMLElement {
     this.querySelectorAll('button').forEach((button, i) => {
       button.onclick = () => change(i ? 1 : -1);
     });
+    this.onpointerenter = event => {
+      hovered = event.pointerType === 'mouse';
+      schedule();
+    };
+    this.onpointerleave = () => {
+      hovered = false;
+      schedule();
+    };
+    this.listeners = new AbortController();
+    const options = { signal: this.listeners.signal };
+    this.addEventListener('focusin', schedule, options);
+    this.addEventListener('focusout', () => queueMicrotask(schedule), options);
+    document.addEventListener('visibilitychange', schedule, options);
+    reducedMotion.addEventListener('change', schedule, options);
     show(0);
+    schedule();
+  }
+
+  disconnectedCallback() {
+    clearTimeout(this.timer);
+    this.listeners.abort();
   }
 });
 
